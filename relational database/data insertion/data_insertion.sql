@@ -1,7 +1,7 @@
 USE TrazoMatch;
 
 /* ===== 1. CUENTAS (10 ARTISTAS: 1-10 | 10 EMPRESAS: 11-20) ===== */
-INSERT INTO T_Cuenta (idCuenta, correo, contraseña, tipoUsuario, fechaCreación, teléfono) VALUES
+INSERT INTO T_Cuenta (idCuenta, correo, contrasena, tipoUsuario, fechaCreación, teléfono) VALUES
 (1,  'valeria.trazo@mail.com',   'PassArt01!', 1, '2025-01-10 09:15:00', '981100001'),
 (2,  'mateo.lienzo@mail.com',    'PassArt02!', 1, '2025-01-12 10:30:00', '981100002'),
 (3,  'camila.chroma@mail.com',   'PassArt03!', 1, '2025-01-15 11:00:00', '981100003'),
@@ -30,7 +30,7 @@ INSERT INTO T_Artista (idArtista, nombreArtista, apellidoArtista, dni, nombreArt
 (3,  'Camila',  'Mendoza',  '45120003', 'CamilaChroma',  'Artista digital enfocada en arte conceptual y ciencia ficción.', TRUE),
 (4,  'Diego',   'Salazar',  '45120004', 'DiegoPincel',   'Grabador y muralista con estética geométrica contemporánea.', TRUE),
 (5,  'Lucía',   'Paredes',  '45120005', 'LucíaBoceto',   'Ilustradora infantil y creadora de personajes expresivos.', FALSE),
-(6,  'Tomás',   'Herrera',  '45120006', 'TomásVector',   'Diseñador gráfico e ilustrador de portadas y carteles.', TRUE),
+(6,  'Tomás',   'Herrera',  '45120006', 'TomásVector',   'Disenador gráfico e ilustrador de portadas y carteles.', TRUE),
 (7,  'Sofía',   'Castro',   '45120007', 'SofíaAcuarela', 'Acuarelista de retratos y escenas costeras minimalistas.', FALSE),
 (8,  'Bruno',   'Delgado',  '45120008', 'BrunoGráfica',  'Creador de arte tipográfico y composiciones retro-futuristas.', FALSE),
 (9,  'Elena',   'Vargas',   '45120009', 'ElenaInicia',   'Artista emergente preparando su primer catálogo de obras.', FALSE),
@@ -56,7 +56,7 @@ INSERT INTO T_Empresa (idEmpresa, razónSocial, ruc, nombreRepresentante, apelli
 (13, 'Kawsay Foods S.A.',                 '20601100013', 'Jorge',    'Huamán'),
 (14, 'Editorial Sur Libros S.A.C.',       '20601100014', 'Patricia', 'Ríos'),
 (15, 'NovaTech Soluciones S.A.C.',        '20601100015', 'Daniel',   'Chávez'),
-(16, 'Solaris Media Group S.A.',          '20601100016', 'Paola',    'Núñez'),
+(16, 'Solaris Media Group S.A.',          '20601100016', 'Paola',    'Núnez'),
 (17, 'Moda Perú Textil S.A.C.',           '20601100017', 'Ricardo',  'Silva'),
 (18, 'EcoEnvases Sostenibles E.I.R.L.',   '20601100018', 'Claudia',  'Mendoza'),
 (19, 'Ritmo Indie Producciones S.A.C.',   '20601100019', 'Miguel',   'Flores'),
@@ -87,7 +87,7 @@ INSERT INTO T_Obra (idPortafolio, nombreObra, descripción, tipoTécnica, estilo
 (1, 'Rama de Eucalipto',      'Composición vertical para empaque natural.',           'Acuarela',            'Orgánico',      'Verde Azulado, Blanco',   'https://cdn.trazomatch.pe/obras/07_eucalipto.png', TRUE,  360.00, '2025-01-28 16:00:00'),
 (1, 'Flor de Papa Nativa',    'Estudio cromático de flores de papa.',                'Ilustración Digital', 'Botánico',      'Violeta, Amarillo, Verde','https://cdn.trazomatch.pe/obras/08_papa.png',      TRUE,  390.00, '2025-01-29 10:30:00'),
 (1, 'Herbario Sur I',         'Boceto preliminar para libro botánico.',              'Lápiz y Tinta',       'Boceto',        'Grafito, Sepia',          'https://cdn.trazomatch.pe/obras/09_herbario1.png', FALSE, NULL,   '2025-01-30 09:15:00'),
-(1, 'Bosque de Queñuales',    'Paisaje arbóreo de gran altitud.',                   'Ilustración Digital', 'Editorial',     'Marrón, Verde, Azul',     'https://cdn.trazomatch.pe/obras/10_quennual.png', TRUE,  550.00, '2025-02-01 11:20:00'),
+(1, 'Bosque de Quenuales',    'Paisaje arbóreo de gran altitud.',                   'Ilustración Digital', 'Editorial',     'Marrón, Verde, Azul',     'https://cdn.trazomatch.pe/obras/10_quennual.png', TRUE,  550.00, '2025-02-01 11:20:00'),
 
 -- Portafolio 2 (Artista 2 - 10 obras)
 (2, 'Lluvia en Barranco',     'Reflejos de faroles sobre asfalto mojado.',          'Óleo sobre Lienzo',   'Impresionista', 'Azul Marino, Ámbar',      'https://cdn.trazomatch.pe/obras/11_barranco.png',  TRUE,  850.00, '2025-01-20 18:00:00'),
@@ -107,7 +107,7 @@ INSERT INTO T_Obra (idPortafolio, nombreObra, descripción, tipoTécnica, estilo
 (3, 'Explorador de Dunas',    'Viajero con traje térmico en dunas rojas.',           'Ilustración Digital', 'Concept Art',   'Rojo Óxido, Arena, Azul', 'https://cdn.trazomatch.pe/obras/23_dunas.png',     TRUE,  720.00, '2025-01-29 16:10:00'),
 (3, 'Núcleo de Energía',      'Reactor luminoso en cámara subterránea.',             'Arte Digital 3D',     'Sci-Fi',        'Turquesa, Gris Metálico', 'https://cdn.trazomatch.pe/obras/24_nucleo.png',    TRUE,  670.00, '2025-01-31 11:40:00'),
 (3, 'Puerta Estelar',         'Estructura monumental en órbita lunar.',             'Ilustración Digital', 'Espacial',      'Blanco, Plata, Negro',    'https://cdn.trazomatch.pe/obras/25_puerta.png',    FALSE, NULL,   '2025-02-02 13:00:00'),
-(3, 'Dron de Reconocimiento', 'Diseño industrial de dron autónomo.',               'Concept Art',         'Industrial',    'Blanco, Naranja, Gris',   'https://cdn.trazomatch.pe/obras/26_dron.png',      TRUE,  600.00, '2025-02-04 09:50:00'),
+(3, 'Dron de Reconocimiento', 'Diseno industrial de dron autónomo.',               'Concept Art',         'Industrial',    'Blanco, Naranja, Gris',   'https://cdn.trazomatch.pe/obras/26_dron.png',      TRUE,  600.00, '2025-02-04 09:50:00'),
 (3, 'Jardín Hidropónico',     'Cultivos bajo domo de cristal en Marte.',            'Ilustración Digital', 'Solarpunk',     'Verde Brillante, Dorado', 'https://cdn.trazomatch.pe/obras/27_domo.png',      TRUE,  840.00, '2025-02-06 14:30:00'),
 (3, 'Torre de Comunicaciones','Antena colosal entre nubes eléctricas.',             'Ilustración Digital', 'Sci-Fi',        'Púrpura, Amarillo, Negro','https://cdn.trazomatch.pe/obras/28_torre.png',     TRUE,  750.00, '2025-02-08 15:00:00'),
 (3, 'Estudio de Exo-Traje',   'Bocetos técnicos de armadura ligera.',              'Concept Art',         'Técnico',       'Gris, Naranja',           'https://cdn.trazomatch.pe/obras/29_exotraje.png',  FALSE, NULL,   '2025-02-10 10:15:00'),
@@ -126,7 +126,7 @@ INSERT INTO T_Obra (idPortafolio, nombreObra, descripción, tipoTécnica, estilo
 (4, 'Fuerza Centrípeta',      'Composición radial dinámica.',                       'Serigrafía',          'Geométrico',    'Naranja, Negro, Gris',    'https://cdn.trazomatch.pe/obras/40_fuerza.png',    TRUE,  610.00, '2025-02-13 17:00:00'),
 
 -- Portafolio 5 (Artista 5 - 10 obras)
-(5, 'Zorro Curioso',         'Pequeño zorro observando una mariposa.',             'Ilustración Digital', 'Infantil',      'Naranja, Verde, Celeste', 'https://cdn.trazomatch.pe/obras/41_zorro.png',     TRUE,  350.00, '2025-01-28 09:30:00'),
+(5, 'Zorro Curioso',         'Pequeno zorro observando una mariposa.',             'Ilustración Digital', 'Infantil',      'Naranja, Verde, Celeste', 'https://cdn.trazomatch.pe/obras/41_zorro.png',     TRUE,  350.00, '2025-01-28 09:30:00'),
 (5, 'Nube Dormilona',         'Nube con gorro nocturno sobre estrellas.',            'Ilustración Digital', 'Infantil',      'Celeste, Amarillo, Lila', 'https://cdn.trazomatch.pe/obras/42_nube.png',      TRUE,  300.00, '2025-01-30 10:00:00'),
 (5, 'Búho Lector',            'Búho sosteniendo un libro abierto.',                'Lápices de Color',    'Cuento',        'Marrón, Dorado, Verde',   'https://cdn.trazomatch.pe/obras/43_buho.png',      TRUE,  370.00, '2025-02-01 11:15:00'),
 (5, 'Tren de Juguetes',       'Locomotora de madera con bloques coloridos.',         'Ilustración Digital', 'Infantil',      'Rojo, Azul, Amarillo',    'https://cdn.trazomatch.pe/obras/44_tren.png',      TRUE,  340.00, '2025-02-03 12:45:00'),
@@ -135,7 +135,7 @@ INSERT INTO T_Obra (idPortafolio, nombreObra, descripción, tipoTécnica, estilo
 (5, 'Ballena de Papel',       'Ballena azul rodeada de burbujas.',                  'Acuarela Digital',    'Fantasía',      'Azul, Turquesa, Blanco',  'https://cdn.trazomatch.pe/obras/47_ballena.png',   TRUE,  390.00, '2025-02-09 16:10:00'),
 (5, 'Casa del Árbol',         'Refugio colorido en las ramas altas.',               'Ilustración Digital', 'Infantil',      'Marrón, Verde, Rojo',     'https://cdn.trazomatch.pe/obras/48_casa.png',      TRUE,  410.00, '2025-02-11 10:30:00'),
 (5, 'Conejito Saltarín',      'Salto alegre sobre flores de campo.',               'Lápices de Color',    'Tierno',        'Blanco, Rosa, Verde',     'https://cdn.trazomatch.pe/obras/49_conejito.png',  FALSE, NULL,   '2025-02-13 11:05:00'),
-(5, 'Viaje en Globo',         'Globo aerostático sobre montañas suaves.',           'Ilustración Digital', 'Aventura',      'Coral, Celeste, Crema',   'https://cdn.trazomatch.pe/obras/50_globo.png',     TRUE,  440.00, '2025-02-15 13:20:00'),
+(5, 'Viaje en Globo',         'Globo aerostático sobre montanas suaves.',           'Ilustración Digital', 'Aventura',      'Coral, Celeste, Crema',   'https://cdn.trazomatch.pe/obras/50_globo.png',     TRUE,  440.00, '2025-02-15 13:20:00'),
 
 -- Portafolio 6 (Artista 6 - 10 obras)
 (6, 'Afiche Festival Indie',  'Cartel tipográfico y geométrico para festival.',     'Vector',              'Cartelismo',    'Amarillo, Negro, Magenta','https://cdn.trazomatch.pe/obras/51_festival.png',  TRUE,  480.00, '2025-02-02 10:00:00'),
@@ -143,7 +143,7 @@ INSERT INTO T_Obra (idPortafolio, nombreObra, descripción, tipoTécnica, estilo
 (6, 'Ciclo de Cine Clásico',  'Serie de íconos vectoriales de cine.',              'Vector',              'Minimalista',   'Rojo, Negro, Crema',      'https://cdn.trazomatch.pe/obras/53_cine.png',      TRUE,  430.00, '2025-02-06 12:00:00'),
 (6, 'Feria del Libro Lima',   'Composición limpia con tipografía display.',        'Vector',              'Gráfico',       'Azul, Naranja, Blanco',   'https://cdn.trazomatch.pe/obras/54_feria.png',     TRUE,  460.00, '2025-02-08 14:15:00'),
 (6, 'Grilla Experimental',    'Estudio de proporciones y módulos.',                'Vector',              'Suizo',         'Negro, Gris, Rojo',       'https://cdn.trazomatch.pe/obras/55_grilla.png',    FALSE, NULL,   '2025-02-10 15:40:00'),
-(6, 'Semana del Diseño',      'Identidad visual en formato de póster.',             'Vector',              'Moderno',       'Verde Lima, Negro',       'https://cdn.trazomatch.pe/obras/56_diseno.png',    TRUE,  510.00, '2025-02-12 09:50:00'),
+(6, 'Semana del Diseno',      'Identidad visual en formato de póster.',             'Vector',              'Moderno',       'Verde Lima, Negro',       'https://cdn.trazomatch.pe/obras/56_diseno.png',    TRUE,  510.00, '2025-02-12 09:50:00'),
 (6, 'Olas de Sonido',         'Representación visual de frecuencias musicales.',    'Vector',              'Abstracto',     'Violeta, Cian, Negro',    'https://cdn.trazomatch.pe/obras/57_ondas.png',     TRUE,  420.00, '2025-02-14 11:10:00'),
 (6, 'Arquitectura en Línea',  'Fachadas icónicas trazadas en línea limpia.',       'Vector',              'Line Art',      'Negro, Amarillo Mostaza', 'https://cdn.trazomatch.pe/obras/58_fachadas.png',  TRUE,  470.00, '2025-02-16 14:00:00'),
 (6, 'Boceto de Logotipo',     'Pruebas geométricas sin color final.',              'Vector',              'Boceto',        'Negro, Blanco',           'https://cdn.trazomatch.pe/obras/59_logo.png',      FALSE, NULL,   '2025-02-18 16:25:00'),
@@ -177,7 +177,7 @@ INSERT INTO T_Obra (idPortafolio, nombreObra, descripción, tipoTécnica, estilo
 INSERT INTO T_Licencia (idLicencia, idEmpresa, tipoLicencia, urlDocumentoLegal, fechaEmisión, fechaVencimiento) VALUES
 (1, 11, 'Comercial - Empaques',  'https://docs.trazomatch.pe/licencias/lic_001.pdf', '2025-03-01 10:00:00', '2026-03-01 10:00:00'),
 (2, 12, 'Uso en Videojuego',     'https://docs.trazomatch.pe/licencias/lic_002.pdf', '2025-03-05 11:30:00', NULL),
-(3, 13, 'Campaña Digital',       'https://docs.trazomatch.pe/licencias/lic_003.pdf', '2025-03-10 14:00:00', '2025-09-10 14:00:00'),
+(3, 13, 'Campana Digital',       'https://docs.trazomatch.pe/licencias/lic_003.pdf', '2025-03-10 14:00:00', '2025-09-10 14:00:00'),
 (4, 14, 'Editorial - Portada',   'https://docs.trazomatch.pe/licencias/lic_004.pdf', '2025-03-15 16:20:00', NULL),
 (5, 15, 'Corporativa Interna',   'https://docs.trazomatch.pe/licencias/lic_005.pdf', '2025-03-20 09:15:00', '2026-03-20 09:15:00'),
 (6, 16, 'Promocional - Eventos', 'https://docs.trazomatch.pe/licencias/lic_006.pdf', '2025-03-25 13:45:00', '2025-12-31 23:59:59'),
@@ -204,7 +204,7 @@ INSERT INTO T_Encargo (idEncargo, idEmpresa, idArtista, nombreEncargo, descripci
 (2,  12, 3, 'Arte Conceptual Nivel 4',    'Escenario futurista para misión principal del juego.',        'En proceso'),
 (3,  13, 1, 'Serie de Granos Ancestrales', 'Cuatro piezas ilustrativas para línea orgánica.',          'Terminado'),
 (4,  14, 5, 'Ilustraciones Cuento Bosque',  'Seis escenas infantiles para colección escolar.',           'En revisión'),
-(5,  15, 4, 'Mural Oficina Central',      'Diseño geométrico para sala de innovación.',               'Aceptado'),
+(5,  15, 4, 'Mural Oficina Central',      'Diseno geométrico para sala de innovación.',               'Aceptado'),
 (6,  16, 6, 'Afiche Aniversario Media',   'Cartel promocional para evento anual.',                     'Terminado'),
 (7,  17, 7, 'Colección Verano Costero',   'Acuarelas para estampados de temporada.',                  'En proceso'),
 (8,  18, 2, 'Cuadro Institucional',       'Pintura urbana para recepción corporativa.',                'Terminado'),
@@ -226,13 +226,13 @@ INSERT INTO T_Pago (idPago, idLicencia, idEncargo, monto, métodoPago, estadoPag
 (11, NULL, 6,    520.00,  'Transferencia Bancaria', 'Completado', '2025-04-03 15:50:00'),
 (12, 8,    NULL, 450.00,  'Tarjeta de Débito',      'Rechazado',  '2025-04-05 18:20:00');
 
-/* ===== 10. RESEÑAS (PK: idEmpresa, idArtista) ===== */
-INSERT INTO T_Reseña (idEmpresa, idArtista, calificación, comentario, fechaReseña) VALUES
+/* ===== 10. RESEnAS (PK: idEmpresa, idArtista) ===== */
+INSERT INTO T_Resena (idEmpresa, idArtista, calificación, comentario, fechaResena) VALUES
 (11, 1, 5, 'Excelente nivel de detalle y entrega puntual en el encargo.',              '2025-03-20 18:00:00'),
 (13, 1, 5, 'Las ilustraciones botánicas elevaron mucho la presentación del producto.', '2025-03-30 10:15:00'),
 (12, 3, 4, 'Muy buen arte conceptual, comunicación clara durante el avance.',          '2025-03-26 16:40:00'),
-(14, 5, 4, 'Personajes muy expresivos, solo faltaron pequeños ajustes de color.',      '2025-04-02 12:20:00'),
+(14, 5, 4, 'Personajes muy expresivos, solo faltaron pequenos ajustes de color.',      '2025-04-02 12:20:00'),
 (15, 4, 5, 'Propuesta geométrica sólida y bien adaptada al espacio.',               '2025-03-24 11:05:00'),
-(16, 6, 5, 'Entrega rápida y diseño gráfico impecable para el evento.',              '2025-04-04 17:30:00'),
+(16, 6, 5, 'Entrega rápida y diseno gráfico impecable para el evento.',              '2025-04-04 17:30:00'),
 (18, 2, 5, 'La pintura al óleo transmite exactamente la atmósfera buscada.',         '2025-04-06 09:50:00'),
 (19, 8, 3, 'Buen estilo retro, aunque los tiempos de revisión se extendieron.',       '2025-04-07 19:10:00');

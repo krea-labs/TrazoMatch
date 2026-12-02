@@ -8,7 +8,7 @@ USE TrazoMatch;
 CREATE TABLE IF NOT EXISTS T_Cuenta (
     idCuenta INTEGER AUTO_INCREMENT NOT NULL UNIQUE PRIMARY KEY,
     correo VARCHAR(50) NOT NULL UNIQUE,
-    contraseña VARCHAR(20) NOT NULL,
+    contrasena VARCHAR(20) NOT NULL,
     tipoUsuario INTEGER NOT NULL DEFAULT 1 CHECK (tipoUsuario IN (1, 2)),
     fechaCreación DATETIME NOT NULL DEFAULT (SYSDATE()),
     teléfono VARCHAR(15) NOT NULL UNIQUE
@@ -105,12 +105,12 @@ CREATE TABLE IF NOT EXISTS T_Pago (
     FOREIGN KEY(idEncargo) REFERENCES T_Encargo(idEncargo)
 );
 
-CREATE TABLE IF NOT EXISTS T_Reseña (
+CREATE TABLE IF NOT EXISTS T_Resena (
     idEmpresa INTEGER NOT NULL,
     idArtista INTEGER NOT NULL,
     calificación INTEGER NOT NULL,
     comentario TEXT,
-    fechaReseña DATETIME NOT NULL DEFAULT (SYSDATE()),
+    fechaResena DATETIME NOT NULL DEFAULT (SYSDATE()),
     PRIMARY KEY (idEmpresa, idArtista),
     FOREIGN KEY(idArtista) REFERENCES T_Artista(idArtista),
     FOREIGN KEY(idEmpresa) REFERENCES T_Empresa(idEmpresa)
