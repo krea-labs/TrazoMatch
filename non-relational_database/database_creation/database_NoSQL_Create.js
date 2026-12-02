@@ -3,7 +3,7 @@ const db = db.getSiblingDB("TrazoMatch_NoSQL_DB");
 
 // C_Artista collection instantly creates after inserting the first document
 db.C_Artista.insertOne({
-    "_id": "1",
+    "_id": "A01",
     "nombre": "Juan",
     "apellido": "Perez",
     "nombreArtístico": "JPDrawings",
@@ -93,3 +93,4 @@ db.C_Artista.insertOne({
         }
     ]
 })
+

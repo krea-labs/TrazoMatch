@@ -1,9 +1,9 @@
 // TrazoMatch - Non-relational Database Insertion Script
 const db = db.getSiblingDB("TrazoMatch_NoSQL_DB");
 
-// Insert new company document into the C_Empresa collection
+
 db.C_Empresa.insertOne({
-    "_id": "1",
+    "_id": "EM01",
     "nombre": "MiraiArt INC",
     "razonsocial": "MiraiArt INC",
     "nombreComercial": "MiraiArt",
@@ -14,8 +14,8 @@ db.C_Empresa.insertOne({
     "encargos": [
         {
 
-            "idEncargo": "1",
-            "idArtista": "1",
+            "idEncargo": "EN01",
+            "idArtista": "AR01",
             "nombreArtístico": "JPDrawings",
             "dni": "12345678",
             "correo": "juan.perez@example.com",
@@ -25,8 +25,8 @@ db.C_Empresa.insertOne({
         },
         {
 
-            "idEncargo": "2",
-            "idArtista": "2",
+            "idEncargo": "EN02",
+            "idArtista": "AR02",
             "nombreArtístico": "Artista1",
             "dni": "87654321",
             "correo": "artista1@example.com",
@@ -38,8 +38,8 @@ db.C_Empresa.insertOne({
 
     "reseñas": [
         {
-            "idArtista": "1",
-            "idReseña": "1",
+            "idArtista": "AR01",
+            "idReseña": "RE01",
             "empresa": "Editorial Fantasía",
             "comentario": "Excelente trabajo, muy satisfecha con el resultado.",
             "puntuación": 5
@@ -47,3 +47,65 @@ db.C_Empresa.insertOne({
     ]
 
 })
+
+
+db.C_Pago.insertMany([
+    {
+        "_id": "PA01", // Equivale a idPago: 1 (Licencia 1 - Cervecería Artesanal Andes -> Valeria Quispe)
+        "monto": 810.00,
+        "métodoPago": "Transferencia Bancaria",
+        "estadoPago": "Completado",
+        "fechaPago": "2025-03-01",
+        "idEmpresa": "EM11",
+        "idArtista": "AR01",
+        "idLicencia": "LI01"
+    },
+    {
+        "_id": "PA02", // Equivale a idPago: 2 (Licencia 2 - Urban Games Studio -> Camila Mendoza)
+        "monto": 1830.00,
+        "métodoPago": "Tarjeta de Crédito",
+        "estadoPago": "Completado",
+        "fechaPago": "2025-03-05",
+        "idEmpresa": "EM12",
+        "idArtista": "AR03",
+        "idLicencia": "LI02"
+    },
+    {
+        "_id": "PA03", // Equivale a idPago: 5 (Encargo 1 - Cervecería Artesanal Andes -> Valeria Quispe)
+        "monto": 600.00,
+        "métodoPago": "Transferencia Bancaria",
+        "estadoPago": "Completado",
+        "fechaPago": "2025-03-18",
+        "idEmpresa": "EM11",
+        "idArtista": "AR01",
+        "encargo": {
+            "idEncargo": "EN01",
+            "nombreEncargo": "Etiqueta Edición Andina",
+            "estadoEncargo": "Terminado"
+        }
+    },
+    {
+        "_id": "PA04", // Equivale a idPago: 6 (Encargo 2 - Urban Games Studio -> Camila Mendoza)
+        "monto": 500.00,
+        "métodoPago": "Tarjeta de Crédito",
+        "estadoPago": "Pendiente",
+        "fechaPago": "2025-03-22",
+        "idEmpresa": "EM12",
+        "idArtista": "AR03",
+        "encargo": {
+            "idEncargo": "EN02",
+            "nombreEncargo": "Arte Conceptual Nivel 4",
+            "estadoEncargo": "En proceso"
+        }
+    },
+    {
+        "_id": "PA05", // Equivale a idPago: 12 (Licencia 8 - Ritmo Indie Producciones -> Bruno Delgado)
+        "monto": 450.00,
+        "métodoPago": "Tarjeta de Débito",
+        "estadoPago": "Rechazado",
+        "fechaPago": "2025-04-05",
+        "idEmpresa": "EM19",
+        "idArtista": "AR08",
+        "idLicencia": "LI08"
+    }
+]);
