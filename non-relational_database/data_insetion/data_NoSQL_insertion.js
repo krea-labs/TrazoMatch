@@ -1,7 +1,7 @@
 // TrazoMatch - Non-relational Database Insertion Script
 const db = db.getSiblingDB("TrazoMatch_NoSQL_DB");
 
-// Insert new company document into the C_Empresa collection
+
 db.C_Empresa.insertOne({
     "_id": "1",
     "nombre": "MiraiArt INC",
@@ -46,4 +46,34 @@ db.C_Empresa.insertOne({
         },
     ]
 
+})
+
+
+db.C_Pago.insertOne({
+    "_id": "1",//Revisar si debemos cambiar los ids a int, envez de string por usar las "".
+    "monto": 100.00,
+    "métodoPago": "Tarjeta",
+    "estadoPago": "En Proceso",
+    "fechaPago": "01/06/2026",
+    "empresa": {
+        "idEmpresa": "1",
+        "nombre": "MiraiArt INC",
+        "rucEmpresa": "123456789",
+        "correoEmpresa": "info@miraiart.com"
+        },
+    "artista": {
+        "idArtista": "1",
+        "nombreArtista": "Juan",
+        "apellidoArtista": "Perez",
+        "nombreArtístico": "JPDrawings",
+        "dniArtista": "12345678"
+    },
+    "encargo": {
+        "idEncargo": "1",
+        "nombreEncargo": "Retrato Personalizado",
+        "estadoEncargo": "En progreso"
+    },
+    "licencia": {
+        "idLicencia": "1"
+    }
 })
