@@ -29,24 +29,27 @@ ORDER BY T_Obra.precioBase ASC, T_Obra.nombreObra ASC;
 
 /* Mostrar Artistas Verificados, con Obras y sus promedios de Calificacion */
 SELECT
-    T_Artista.idArtista
-    T_Artista.nombreArtístico
-    T_Artista.estáVerificado
-    COUNT(DISTINCT T_Obra.idObra) AS TotalObras
-    COUNT(DISTINCT T_Reseña.idEmpresa) AS TotalResenas
-    ROUND(AVG(T_Reseña.calificación, 2)) AS PromedioCalificacion
+    T_Artista.idArtista,
+    T_Artista.nombreArtístico,
+    T_Artista.estáVerificado,
+    COUNT(DISTINCT T_Obra.idObra) AS TotalObras,
+    COUNT(DISTINCT T_Resena.idEmpresa) AS TotalResenas,
+    ROUND(AVG(T_Resena.calificación), 2) AS PromedioCalificacion
 FROM T_Artista
 INNER JOIN T_Portafolio ON T_Artista.idArtista = T_Portafolio.idArtista
 INNER JOIN T_Obra ON T_Portafolio.idPortafolio = T_Obra.idPortafolio
-LEFT JOIN T_Reseña ON T_Artista.idArtista = T_Reseña.idArtista
+LEFT JOIN T_Resena ON T_Artista.idArtista = T_Resena.idArtista
 WHERE T_Artista.estáVerificado = TRUE
-GROUP BY T_Artista.idArtista, T_Artista.nombreArtístico, T_Artista.estáVerificado 
+GROUP BY
+    T_Artista.idArtista,
+    T_Artista.nombreArtístico,
+    T_Artista.estáVerificado
 HAVING COUNT(DISTINCT T_Obra.idObra) > 0
 ORDER BY PromedioCalificacion DESC, TotalResenas DESC;
 
 /*  */
 SELECT
-    T_Encargo.Encargo AS tipoOperación,
+    'Encargo' AS tipoOperación,
     T_Encargo.idEncargo AS idOperación,
     T_Empresa.razónSocial AS empresa,
     CONCAT(T_Encargo.nombreEncargo, ' (', T_Encargo.estadoEncargo, ')') AS detalleOperación,
