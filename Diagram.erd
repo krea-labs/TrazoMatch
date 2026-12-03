@@ -73,7 +73,8 @@
           "Ido2s5TZMoIQXdUkl6cMK",
           "rtPRs71MbfiYygdMQRnah",
           "a-HmIKHHeIE9SlHg1BUZs",
-          "_Mongfuz4hBg9iwlEPfPI"
+          "_Mongfuz4hBg9iwlEPfPI",
+          "03hcopdsxb8t375o6neagttvw"
         ],
         "ui": {
           "x": -180.1426,
@@ -234,6 +235,13 @@
       }
     },
     "tableColumnEntities": {
+      "03hcopdsxb8t375o6neagttvw": {
+        "id": "03hcopdsxb8t375o6neagttvw",
+        "tableId": "0XGYRCaZZRQQmHz-SH52F",
+        "name": "urlPruebaAutoria",
+        "dataType": "VARCHAR(500)",
+        "options": 12
+      },
       "6zYUDGqv5SwOc_NDtVV4k": {
         "id": "6zYUDGqv5SwOc_NDtVV4k",
         "tableId": "0XGYRCaZZRQQmHz-SH52F",

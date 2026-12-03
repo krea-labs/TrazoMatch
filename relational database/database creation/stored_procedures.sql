@@ -1,8 +1,7 @@
 /* ===== PROCEDIMIENTOS ALMACENADOS PARA GESTIÓN DE USUARIOS ===== */
-/* REGISTRAR ARTISTA */
-DELIMITER //
 
-CREATE PROCEDURE sp_RegistrarArtista (
+/* REGISTRAR ARTISTA */
+CREATE PROCEDURE IF NOT EXISTS SP_RegistrarArtista (
     IN p_correo VARCHAR(50),
     IN p_contrasena VARCHAR(20),
     IN p_telefono VARCHAR(15),
@@ -45,14 +44,10 @@ BEGIN
     );
 
     COMMIT;
-END //
-
-DELIMITER ;
+END;
 
 /* REGISTRAR EMPRESA */
-DELIMITER //
-
-CREATE PROCEDURE SP_RegistrarEmpresa (
+CREATE PROCEDURE IF NOT EXISTS SP_RegistrarEmpresa (
     IN p_correo VARCHAR(50),
     IN p_contrasena VARCHAR(20),
     IN p_telefono VARCHAR(15),
@@ -91,6 +86,4 @@ BEGIN
     );
 
     COMMIT;
-END //
-
-DELIMITER ;
+END;
