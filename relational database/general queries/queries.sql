@@ -64,3 +64,43 @@ INNER JOIN T_Empresa ON T_Encargo.idEmpresa = T_Empresa.idEmpresa
 INNER JOIN T_Artista ON T_Encargo.idArtista = T_Artista.idArtista
 LEFT JOIN T_Pago ON T_Encargo.idEncargo = T_Pago.idEncargo
 ORDER BY fechaEmisión DESC; 
+
+/* Estilos más licenciados en la plataforma
+   Sirve al artista para saber qué estilos piden más las empresas. */
+
+SELECT
+    T_Obra.estilo,
+    COUNT(*) AS VecesLicenciado,
+    SUM(T_Obra.precioBase) AS TotalGenerado
+FROM T_Obra
+INNER JOIN T_DetalleLicencia ON T_Obra.idObra = T_DetalleLicencia.idObra
+GROUP BY T_Obra.estilo
+ORDER BY VecesLicenciado DESC;
+
+/* Empresas que licenciaron obras de un artista y aún no le dejaron reseña
+   Sirve al artista para saber a quién pedirle una reseña. */
+SELECT DISTINCT
+    T_Artista.nombreArtístico,
+    T_Empresa.razónSocial
+FROM T_Licencia
+INNER JOIN T_Empresa ON T_Licencia.idEmpresa = T_Empresa.idEmpresa
+INNER JOIN T_DetalleLicencia ON T_Licencia.idLicencia = T_DetalleLicencia.idLicencia
+INNER JOIN T_Obra ON T_DetalleLicencia.idObra = T_Obra.idObra
+INNER JOIN T_Portafolio ON T_Obra.idPortafolio = T_Portafolio.idPortafolio
+INNER JOIN T_Artista ON T_Portafolio.idArtista = T_Artista.idArtista
+LEFT JOIN T_Resena ON T_Resena.idEmpresa = T_Licencia.idEmpresa
+AND T_Resena.idArtista = T_Artista.idArtista
+WHERE T_Resena.idEmpresa IS NULL;
+
+/* Precio promedio, mínimo y máximo por técnica
+   Sirve al artista para fijar un precio justo para sus obras. */
+SELECT
+    T_Obra.tipoTécnica,
+    COUNT(*) AS CantidadObras,
+    ROUND(AVG(T_Obra.precioBase), 2) AS PrecioPromedio,
+    MIN(T_Obra.precioBase) AS PrecioMinimo,
+    MAX(T_Obra.precioBase) AS PrecioMaximo
+FROM T_Obra
+WHERE T_Obra.esLicenciable = TRUE
+GROUP BY T_Obra.tipoTécnica
+ORDER BY PrecioPromedio DESC;
