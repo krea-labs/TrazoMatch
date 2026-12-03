@@ -65,8 +65,8 @@ INNER JOIN T_Artista ON T_Encargo.idArtista = T_Artista.idArtista
 LEFT JOIN T_Pago ON T_Encargo.idEncargo = T_Pago.idEncargo
 ORDER BY fechaEmisión DESC; 
 
-/* Estilos más licenciados en la plataforma
-   Sirve al artista para saber qué estilos piden más las empresas. */
+/* Estilos más llamativos en la plataforma
+   Sirve al artista para saber qué estilos son más demandados en las empresas. */
 
 SELECT
     T_Obra.estilo,
