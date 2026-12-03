@@ -138,5 +138,43 @@ INNER JOIN T_Empresa ON T_Licencia.idEmpresa = T_Empresa.idEmpresa
 WHERE T_Licencia.fechaVencimiento BETWEEN '2025-09-01' AND '2026-03-31'
 ORDER BY T_Licencia.fechaVencimiento;
 
+/* 12. Permite a las agencias revisar los perfiles externos de cada 
+   artista para validar su identidad real y trayectoria antes de contratarlo. */
+SELECT 
+    T_Artista.idArtista,
+    T_Artista.nombreArtístico,
+    T_Artista.estáVerificado,
+    T_RedSocial.nombreRedSocial,
+    T_RedSocial.link
+FROM T_Artista
+INNER JOIN T_RedSocial ON T_Artista.idArtista = T_RedSocial.idArtista
+ORDER BY T_Artista.estáVerificado DESC, T_Artista.nombreArtístico ASC;
 
+/* 13. Permite monitorear los proyectos activos 
+   (Aceptado, En proceso, En revisión) junto con el estado de su pago. */
+SELECT 
+    T_Empresa.razónSocial,
+    T_Artista.nombreArtístico,
+    T_Encargo.nombreEncargo,
+    T_Encargo.estadoEncargo,
+    T_Pago.estadoPago,
+    T_Pago.monto
+FROM T_Encargo
+INNER JOIN T_Empresa ON T_Encargo.idEmpresa = T_Empresa.idEmpresa
+INNER JOIN T_Artista ON T_Encargo.idArtista = T_Artista.idArtista
+LEFT JOIN T_Pago ON T_Encargo.idEncargo = T_Pago.idEncargo
+WHERE T_Encargo.estadoEncargo IN ('Aceptado', 'En proceso', 'En revisión')
+ORDER BY T_Encargo.estadoEncargo ASC, T_Empresa.razónSocial ASC;
 
+/* 14. Muestra el comentario textual que dejó cada empresa sobre el 
+trabajo del artista, ordenado de mayor a menor calificación. */
+SELECT 
+    T_Artista.nombreArtístico,
+    T_Empresa.razónSocial,
+    T_Reseña.calificación,
+    T_Reseña.comentario,
+    T_Reseña.fechaReseña
+FROM T_Reseña
+INNER JOIN T_Artista ON T_Reseña.idArtista = T_Artista.idArtista
+INNER JOIN T_Empresa ON T_Reseña.idEmpresa = T_Empresa.idEmpresa
+ORDER BY T_Reseña.calificación DESC, T_Artista.nombreArtístico ASC;
