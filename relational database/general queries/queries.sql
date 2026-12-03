@@ -47,23 +47,60 @@ GROUP BY
 HAVING COUNT(DISTINCT T_Obra.idObra) > 0
 ORDER BY PromedioCalificacion DESC, TotalResenas DESC;
 
-/* 04. (especificar consulta)  */
+/* 04. Historial unificado de operaciones (Encargos y Licencias) y sus pagos
+   Combina encargos y licencias con sus pagos asociados y obras (en licencias)
+   en un mismo listado. */
 SELECT
-    'Encargo' AS tipoOperación,
-    T_Encargo.idEncargo AS idOperación,
-    T_Empresa.razónSocial AS empresa,
-    CONCAT(T_Encargo.nombreEncargo, ' (', T_Encargo.estadoEncargo, ')') AS detalleOperación,
-    T_Artista.nombreArtístico AS obrasAsociadas,
-    T_Pago.fechaPago AS fechaEmisión,
-    NULL AS fechaVencimiento,
-    T_Pago.monto,
-    T_Pago.métodoPago,
-    T_Pago.estadoPago
-FROM T_Encargo
-INNER JOIN T_Empresa ON T_Encargo.idEmpresa = T_Empresa.idEmpresa
-INNER JOIN T_Artista ON T_Encargo.idArtista = T_Artista.idArtista
-LEFT JOIN T_Pago ON T_Encargo.idEncargo = T_Pago.idEncargo
-ORDER BY fechaEmisión DESC; 
+    operaciones.tipoOperación,
+    operaciones.idOperación,
+    operaciones.empresa,
+    operaciones.detalleOperación,
+    operaciones.obrasAsociadas,
+    operaciones.fechaEmisión,
+    operaciones.fechaVencimiento,
+    operaciones.monto,
+    operaciones.métodoPago,
+    operaciones.estadoPago
+FROM (
+    SELECT
+        'Encargo' AS tipoOperación,
+        T_Encargo.idEncargo AS idOperación,
+        T_Empresa.razónSocial AS empresa,
+        CONCAT(T_Encargo.nombreEncargo, ' (', T_Encargo.estadoEncargo, ')') AS detalleOperación,
+        T_Artista.nombreArtístico AS obrasAsociadas,
+        T_Pago.fechaPago AS fechaEmisión,
+        NULL AS fechaVencimiento,
+        T_Pago.monto,
+        T_Pago.métodoPago,
+        T_Pago.estadoPago
+    FROM T_Encargo
+    INNER JOIN T_Empresa ON T_Encargo.idEmpresa = T_Empresa.idEmpresa
+    INNER JOIN T_Artista ON T_Encargo.idArtista = T_Artista.idArtista
+    LEFT JOIN T_Pago ON T_Encargo.idEncargo = T_Pago.idEncargo
+
+    UNION ALL
+
+    SELECT
+        'Licencia' AS tipoOperación,
+        T_Licencia.idLicencia AS idOperación,
+        T_Empresa.razónSocial AS empresa,
+        T_Licencia.tipoLicencia AS detalleOperación,
+        (
+            SELECT GROUP_CONCAT(T_Obra.nombreObra SEPARATOR ', ')
+            FROM T_DetalleLicencia
+            INNER JOIN T_Obra ON T_DetalleLicencia.idObra = T_Obra.idObra
+            WHERE T_DetalleLicencia.idLicencia = T_Licencia.idLicencia
+        ) AS obrasAsociadas,
+        T_Licencia.fechaEmisión AS fechaEmisión,
+        T_Licencia.fechaVencimiento AS fechaVencimiento,
+        T_Pago.monto,
+        T_Pago.métodoPago,
+        T_Pago.estadoPago
+    FROM T_Licencia
+    INNER JOIN T_Empresa ON T_Licencia.idEmpresa = T_Empresa.idEmpresa
+    LEFT JOIN T_Pago ON T_Licencia.idLicencia = T_Pago.idLicencia
+) AS operaciones
+ORDER BY operaciones.fechaEmisión DESC;
 
 /* 05. Estilos más llamativos en la plataforma
    Sirve al artista para saber qué estilos son más demandados en las empresas. */
