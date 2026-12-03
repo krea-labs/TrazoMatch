@@ -31,7 +31,7 @@ db.C_Empresa.insertMany([
         "licencias": [
             {
                 "idLicencia": "LI01",
-                "tipoLicencia": "Comercial - Empaques",
+                "tipoLicencia": "Exclusiva",
                 "urlDocumentoLegal": "https://docs.trazomatch.pe/licencias/lic_001.pdf",
                 "fechaEmisión": "2025-03-01",
                 "fechaVencimiento": "2026-03-01",
@@ -77,9 +77,10 @@ db.C_Empresa.insertMany([
         "licencias": [
             {
                 "idLicencia": "LI02",
-                "tipoLicencia": "Uso en Videojuego",
+                "tipoLicencia": "No Exclusiva",
                 "urlDocumentoLegal": "https://docs.trazomatch.pe/licencias/lic_002.pdf",
                 "fechaEmisión": "2025-03-05",
+                "fechaVencimiento": "2026-03-01",
                 "obrasLicenciadas": [
                     {
                         "idObra": "OB05",
@@ -122,7 +123,7 @@ db.C_Empresa.insertMany([
         "licencias": [
             {
                 "idLicencia": "LI03",
-                "tipoLicencia": "Campaña Digital",
+                "tipoLicencia": "Exclusiva",
                 "urlDocumentoLegal": "https://docs.trazomatch.pe/licencias/lic_003.pdf",
                 "fechaEmisión": "2025-03-10",
                 "fechaVencimiento": "2025-09-10",
@@ -168,9 +169,10 @@ db.C_Empresa.insertMany([
         "licencias": [
             {
                 "idLicencia": "LI04",
-                "tipoLicencia": "Editorial - Portada",
+                "tipoLicencia": "Temporal",
                 "urlDocumentoLegal": "https://docs.trazomatch.pe/licencias/lic_004.pdf",
                 "fechaEmisión": "2025-03-15",
+                "fechaVencimiento": "2026-03-01",
                 "obrasLicenciadas": [
                     {
                         "idObra": "OB08",
@@ -209,9 +211,10 @@ db.C_Empresa.insertMany([
         "licencias": [
             {
                 "idLicencia": "LI08",
-                "tipoLicencia": "Portada Musical",
+                "tipoLicencia": "Exclusiva",
                 "urlDocumentoLegal": "https://docs.trazomatch.pe/licencias/lic_008.pdf",
                 "fechaEmisión": "2025-04-05",
+                "fechaVencimiento": "2026-04-05",
                 "obrasLicenciadas": [
                     {
                         "idObra": "OB11",
