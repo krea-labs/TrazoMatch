@@ -86,3 +86,80 @@ db.C_Reseña.find(
         fechaReseña: 1
     }
 );
+
+//Query 06: Buscar artistas verificados que tengan obras de tipo "Vector" con certificado de creación humana, mostrando su nombre artístico, correo de contacto, redes sociales y el detalle de sus portafolios (RF06 y RF12).
+db.C_Artista.find(
+    {
+        estáVerificado: true,
+        "portafolios.obras.tipoRecurso": "Vector",
+        "portafolios.obras.certificadoHumano": true
+    },
+    {
+        _id: 0,
+        nombreArtístico: 1,
+        correo: 1,
+        redesSociales: 1,
+        portafolios: 1
+    }
+);
+
+//Query 07: Consultar los artistas con alta trayectoria en la plataforma que cuenten con más de 10 reseñas en total y una calificación promedio mayor o igual a 4.5, mostrando su nombre artístico, biografía, calificación promedio y total de reseñas (RF07 - Patrón Subconjunto).
+db.C_Artista.find(
+    {
+        totalReseñas: { $gt: 10 },
+        calificaciónPromedio: { $gte: 4.5 }
+    },
+    {
+        _id: 0,
+        nombreArtístico: 1,
+        biografía: 1,
+        calificaciónPromedio: 1,
+        totalReseñas: 1,
+        reseñas: 1
+    }
+);
+
+//Query 08: Listar las empresas que tienen encargos personalizados en estado "En revisión", obteniendo su razón social, nombre comercial, representante y el detalle de sus encargos con los avances cargados (RF08, RF09 y RF10).
+db.C_Empresa.find(
+    {
+        "encargos.estadoEncargo": "En revisión"
+    },
+    {
+        _id: 0,
+        razónSocial: 1,
+        nombreComercial: 1,
+        nombreRepresentante: 1,
+        encargos: 1
+    }
+);
+
+//Query 09: Identificar los pagos que se encuentran en estado "Pendiente" o "Rechazado" para hacer seguimiento de cobranza, mostrando el código de pago, monto, método de pago, fecha y los identificadores de la empresa y del artista (RF11).
+db.C_Pago.find(
+    {
+        estadoPago: { $in: ["Pendiente", "Rechazado"] }
+    },
+    {
+        _id: 1,
+        monto: 1,
+        métodoPago: 1,
+        estadoPago: 1,
+        fechaPago: 1,
+        idEmpresa: 1,
+        idArtista: 1
+    }
+);
+
+//Query 10: Consultar en el historial completo de reseñas aquellas valoraciones con calificación menor o igual a 4 para identificar oportunidades de mejora en los encargos, mostrando el código del artista, la razón social de la empresa, la calificación y el comentario (RF07).
+db.C_Reseña.find(
+    {
+        calificación: { $lte: 4 }
+    },
+    {
+        _id: 0,
+        idArtista: 1,
+        razónSocial: 1,
+        calificación: 1,
+        comentario: 1,
+        fechaReseña: 1
+    }
+);
