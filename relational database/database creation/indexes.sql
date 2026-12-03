@@ -4,15 +4,9 @@
 CREATE INDEX idx_portafolio_artista
     ON T_Portafolio (idArtista);
 
-/* 2. T_Obra: acelera filtros por portafolio, licenciabilidad, precio, técnica y estilo */
-CREATE INDEX idx_obra_portafolio_licenciable_precio
-    ON T_Obra (idPortafolio, esLicenciable, precioBase, nombreObra);
-
-CREATE INDEX idx_obra_tecnica_estilo_licenciable
-    ON T_Obra (tipoTécnica, estilo, esLicenciable);
-
-CREATE INDEX idx_obra_estilo
-    ON T_Obra (estilo, precioBase);
+/* 2. T_Obra: acelera filtros por portafolio, estilo y precio */
+CREATE INDEX idx_obra_estilo_precio
+    ON T_Obra (idPortafolio, estilo, precioBase);
 
 /* 3. T_Artista: acelera filtros por verificación y búsquedas por nombre artístico */
 CREATE INDEX idx_artista_verificado_nombre
@@ -22,22 +16,13 @@ CREATE INDEX idx_artista_verificado_nombre
 CREATE INDEX idx_licencia_vencimiento_empresa
     ON T_Licencia (fechaVencimiento, idEmpresa);
 
-/* 5. T_Encargo: acelera monitoreo por estado y joins con empresa y artista */
-CREATE INDEX idx_encargo_estado_empresa
-    ON T_Encargo (estadoEncargo, idEmpresa, idArtista);
+/* 5. T_Encargo: acelera monitoreo por id de empresa y artista */
+CREATE INDEX idx_encargo_empresa_artista
+    ON T_Encargo (idEmpresa, idArtista);
 
-CREATE INDEX idx_encargo_artista
-    ON T_Encargo (idArtista, idEncargo);
-
-/* 6. T_Pago: acelera agregaciones por estado/método y búsquedas por encargo o licencia */
+/* 6. T_Pago: acelera búsquedas por encargo o licencia */
 CREATE INDEX idx_pago_estado_metodo_monto
-    ON T_Pago (estadoPago, métodoPago, monto);
-
-CREATE INDEX idx_pago_encargo_estado_monto
-    ON T_Pago (idEncargo, estadoPago, monto);
-
-CREATE INDEX idx_pago_licencia_estado
-    ON T_Pago (idLicencia, estadoPago);
+    ON T_Pago (idEncargo, idLicencia);
 
 /* 7. T_Resena: acelera promedios por artista y ordenamientos por calificación */
 CREATE INDEX idx_resena_artista_calificacion
