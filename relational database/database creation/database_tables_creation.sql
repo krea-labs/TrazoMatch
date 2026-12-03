@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS T_Obra (
     esLicenciable BOOLEAN NOT NULL,
     precioBase DECIMAL(10, 2), /* Precio opcional, solo si es licenciable */
     fechaCreación DATETIME NOT NULL DEFAULT (SYSDATE()),
+    urlPruebaAutoria VARCHAR(500) NOT NULL UNIQUE,
     FOREIGN KEY(idPortafolio) REFERENCES T_Portafolio(idPortafolio)
 );
 
