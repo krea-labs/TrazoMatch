@@ -1,40 +1,30 @@
 USE TrazoMatch;
 
-/* ===== 1. CUENTAS (10 ARTISTAS: 1-10 | 10 EMPRESAS: 11-20) ===== */
-INSERT INTO T_Cuenta (idCuenta, correo, contrasena, tipoUsuario, fechaCreación, teléfono) VALUES
-(1,  'valeria.trazo@mail.com',   'PassArt01!', 1, '2025-01-10 09:15:00', '981100001'),
-(2,  'mateo.lienzo@mail.com',    'PassArt02!', 1, '2025-01-12 10:30:00', '981100002'),
-(3,  'camila.chroma@mail.com',   'PassArt03!', 1, '2025-01-15 11:00:00', '981100003'),
-(4,  'diego.pincel@mail.com',    'PassArt04!', 1, '2025-01-18 14:20:00', '981100004'),
-(5,  'lucia.boceto@mail.com',    'PassArt05!', 1, '2025-01-20 16:45:00', '981100005'),
-(6,  'tomas.vector@mail.com',    'PassArt06!', 1, '2025-02-01 08:50:00', '981100006'),
-(7,  'sofia.acuarela@mail.com',  'PassArt07!', 1, '2025-02-05 12:10:00', '981100007'),
-(8,  'bruno.grafica@mail.com',   'PassArt08!', 1, '2025-02-10 17:05:00', '981100008'),
-(9,  'elena.nuevo1@mail.com',    'PassArt09!', 1, '2025-02-14 09:00:00', '981100009'),
-(10, 'hugo.nuevo2@mail.com',     'PassArt10!', 1, '2025-02-18 15:30:00', '981100010'),
-(11, 'contacto@andesbrew.pe',    'EmpClave1!', 2, '2025-01-11 10:00:00', '992200011'),
-(12, 'hola@urbangames.io',       'EmpClave2!', 2, '2025-01-14 11:20:00', '992200012'),
-(13, 'marcas@kawsayfoods.com',   'EmpClave3!', 2, '2025-01-19 13:40:00', '992200013'),
-(14, 'editorial@surlibros.pe',   'EmpClave4!', 2, '2025-01-25 15:10:00', '992200014'),
-(15, 'creativos@novatech.pe',    'EmpClave5!', 2, '2025-02-02 09:45:00', '992200015'),
-(16, 'info@solarisstudio.com',   'EmpClave6!', 2, '2025-02-06 11:55:00', '992200016'),
-(17, 'compras@modaperu.pe',      'EmpClave7!', 2, '2025-02-11 16:00:00', '992200017'),
-(18, 'equipo@ecoenvases.pe',     'EmpClave8!', 2, '2025-02-15 10:25:00', '992200018'),
-(19, 'hola@ritmoindie.fm',       'EmpClave9!', 2, '2025-02-19 14:50:00', '992200019'),
-(20, 'admin@nexorobotics.ai',    'EmpClave0!', 2, '2025-02-22 18:15:00', '992200020');
+USE TrazoMatch;
 
-/* ===== 2. ARTISTAS ===== */
-INSERT INTO T_Artista (idArtista, nombreArtista, apellidoArtista, dni, nombreArtístico, biografía, estáVerificado) VALUES
-(1,  'Valeria', 'Quispe',   '45120001', 'ValeTrazo',     'Ilustradora editorial y botánica con enfoque en flora andina.', TRUE),
-(2,  'Mateo',   'Rojas',    '45120002', 'MateoLienzo',   'Pintor al óleo especializado en paisajes urbanos nocturnos.', TRUE),
-(3,  'Camila',  'Mendoza',  '45120003', 'CamilaChroma',  'Artista digital enfocada en arte conceptual y ciencia ficción.', TRUE),
-(4,  'Diego',   'Salazar',  '45120004', 'DiegoPincel',   'Grabador y muralista con estética geométrica contemporánea.', TRUE),
-(5,  'Lucía',   'Paredes',  '45120005', 'LucíaBoceto',   'Ilustradora infantil y creadora de personajes expresivos.', FALSE),
-(6,  'Tomás',   'Herrera',  '45120006', 'TomásVector',   'Disenador gráfico e ilustrador de portadas y carteles.', TRUE),
-(7,  'Sofía',   'Castro',   '45120007', 'SofíaAcuarela', 'Acuarelista de retratos y escenas costeras minimalistas.', FALSE),
-(8,  'Bruno',   'Delgado',  '45120008', 'BrunoGráfica',  'Creador de arte tipográfico y composiciones retro-futuristas.', FALSE),
-(9,  'Elena',   'Vargas',   '45120009', 'ElenaInicia',   'Artista emergente preparando su primer catálogo de obras.', FALSE),
-(10, 'Hugo',    'Navarro',  '45120010', 'HugoBocetos',   'Ilustrador en etapa de curaduría antes de publicar obras.', FALSE);
+/* ===== 1. INSERTAR ARTISTAS (10 REGISTROS) ===== */
+CALL SP_RegistrarArtista('valeria.trazo@mail.com',  'PassArt01!', '981100001', '2025-01-10 09:15:00', 'Valeria', 'Quispe',  '45120001', 'ValeTrazo',     'Ilustradora editorial y botánica con enfoque en flora andina.', TRUE,  @idArt);
+CALL SP_RegistrarArtista('mateo.lienzo@mail.com',   'PassArt02!', '981100002', '2025-01-12 10:30:00', 'Mateo',   'Rojas',   '45120002', 'MateoLienzo',   'Pintor al óleo especializado en paisajes urbanos nocturnos.',    TRUE,  @idArt);
+CALL SP_RegistrarArtista('camila.chroma@mail.com',  'PassArt03!', '981100003', '2025-01-15 11:00:00', 'Camila',  'Mendoza', '45120003', 'CamilaChroma',  'Artista digital enfocada en arte conceptual y ciencia ficción.',  TRUE,  @idArt);
+CALL SP_RegistrarArtista('diego.pincel@mail.com',   'PassArt04!', '981100004', '2025-01-18 14:20:00', 'Diego',   'Salazar', '45120004', 'DiegoPincel',   'Grabador y muralista con estética geométrica contemporánea.',  TRUE,  @idArt);
+CALL SP_RegistrarArtista('lucia.boceto@mail.com',   'PassArt05!', '981100005', '2025-01-20 16:45:00', 'Lucía',   'Paredes', '45120005', 'LucíaBoceto',   'Ilustradora infantil y creadora de personajes expresivos.',      FALSE, @idArt);
+CALL SP_RegistrarArtista('tomas.vector@mail.com',   'PassArt06!', '981100006', '2025-02-01 08:50:00', 'Tomás',   'Herrera', '45120006', 'TomásVector',   'Disenador gráfico e ilustrador de portadas y carteles.',        TRUE,  @idArt);
+CALL SP_RegistrarArtista('sofia.acuarela@mail.com', 'PassArt07!', '981100007', '2025-02-05 12:10:00', 'Sofía',   'Castro',  '45120007', 'SofíaAcuarela', 'Acuarelista de retratos y escenas costeras minimalistas.',     FALSE, @idArt);
+CALL SP_RegistrarArtista('bruno.grafica@mail.com',  'PassArt08!', '981100008', '2025-02-10 17:05:00', 'Bruno',   'Delgado', '45120008', 'BrunoGráfica',  'Creador de arte tipográfico y composiciones retro-futuristas.',  FALSE, @idArt);
+CALL SP_RegistrarArtista('elena.nuevo1@mail.com',   'PassArt09!', '981100009', '2025-02-14 09:00:00', 'Elena',   'Vargas',  '45120009', 'ElenaInicia',   'Artista emergente preparando su primer catálogo de obras.',     FALSE, @idArt);
+CALL SP_RegistrarArtista('hugo.nuevo2@mail.com',    'PassArt10!', '981100010', '2025-02-18 15:30:00', 'Hugo',    'Navarro', '45120010', 'HugoBocetos',   'Ilustrador en etapa de curaduría antes de publicar obras.',      FALSE, @idArt);
+
+/* ===== 2. INSERTAR EMPRESAS (10 REGISTROS) ===== */
+CALL SP_RegistrarEmpresa('contacto@andesbrew.pe',  'EmpClave1!', '992200011', '2025-01-11 10:00:00', 'Cervecería Artesanal Andes S.A.C.', '20601100011', 'Carlos',   'Espinoza', @idEmp);
+CALL SP_RegistrarEmpresa('hola@urbangames.io',     'EmpClave2!', '992200012', '2025-01-14 11:20:00', 'Urban Games Studio E.I.R.L.',       '20601100012', 'Andrea',   'Morales',  @idEmp);
+CALL SP_RegistrarEmpresa('marcas@kawsayfoods.com', 'EmpClave3!', '992200013', '2025-01-19 13:40:00', 'Kawsay Foods S.A.',                 '20601100013', 'Jorge',    'Huamán',   @idEmp);
+CALL SP_RegistrarEmpresa('editorial@surlibros.pe', 'EmpClave4!', '992200014', '2025-01-25 15:10:00', 'Editorial Sur Libros S.A.C.',       '20601100014', 'Patricia', 'Ríos',     @idEmp);
+CALL SP_RegistrarEmpresa('creativos@novatech.pe',  'EmpClave5!', '992200015', '2025-02-02 09:45:00', 'NovaTech Soluciones S.A.C.',        '20601100015', 'Daniel',   'Chávez',   @idEmp);
+CALL SP_RegistrarEmpresa('info@solarisstudio.com', 'EmpClave6!', '992200016', '2025-02-06 11:55:00', 'Solaris Media Group S.A.',          '20601100016', 'Paola',    'Núnez',    @idEmp);
+CALL SP_RegistrarEmpresa('compras@modaperu.pe',    'EmpClave7!', '992200017', '2025-02-11 16:00:00', 'Moda Perú Textil S.A.C.',           '20601100017', 'Ricardo',  'Silva',    @idEmp);
+CALL SP_RegistrarEmpresa('equipo@ecoenvases.pe',   'EmpClave8!', '992200018', '2025-02-15 10:25:00', 'EcoEnvases Sostenibles E.I.R.L.',   '20601100018', 'Claudia',  'Mendoza',  @idEmp);
+CALL SP_RegistrarEmpresa('hola@ritmoindie.fm',     'EmpClave9!', '992200019', '2025-02-19 14:50:00', 'Ritmo Indie Producciones S.A.C.',   '20601100019', 'Miguel',   'Flores',   @idEmp);
+CALL SP_RegistrarEmpresa('admin@nexorobotics.ai',  'EmpClave0!', '992200020', '2025-02-22 18:15:00', 'Nexo Robotics Perú S.A.C.',         '20601100020', 'Valeria',  'Cárdenas', @idEmp);
 
 /* ===== 3. REDES SOCIALES ===== */
 INSERT INTO T_RedSocial (idArtista, nombreRedSocial, link) VALUES
@@ -49,20 +39,7 @@ INSERT INTO T_RedSocial (idArtista, nombreRedSocial, link) VALUES
 (7, 'Instagram', 'https://instagram.com/sofiaacuarela'),
 (8, 'Dribbble',  'https://dribbble.com/brunografica');
 
-/* ===== 4. EMPRESAS ===== */
-INSERT INTO T_Empresa (idEmpresa, razónSocial, ruc, nombreRepresentante, apellidoRepresentante) VALUES
-(11, 'Cervecería Artesanal Andes S.A.C.', '20601100011', 'Carlos',   'Espinoza'),
-(12, 'Urban Games Studio E.I.R.L.',       '20601100012', 'Andrea',   'Morales'),
-(13, 'Kawsay Foods S.A.',                 '20601100013', 'Jorge',    'Huamán'),
-(14, 'Editorial Sur Libros S.A.C.',       '20601100014', 'Patricia', 'Ríos'),
-(15, 'NovaTech Soluciones S.A.C.',        '20601100015', 'Daniel',   'Chávez'),
-(16, 'Solaris Media Group S.A.',          '20601100016', 'Paola',    'Núnez'),
-(17, 'Moda Perú Textil S.A.C.',           '20601100017', 'Ricardo',  'Silva'),
-(18, 'EcoEnvases Sostenibles E.I.R.L.',   '20601100018', 'Claudia',  'Mendoza'),
-(19, 'Ritmo Indie Producciones S.A.C.',   '20601100019', 'Miguel',   'Flores'),
-(20, 'Nexo Robotics Perú S.A.C.',         '20601100020', 'Valeria',  'Cárdenas');
-
-/* ===== 5. PORTAFOLIOS (1 POR ARTISTA) ===== */
+/* ===== 4. PORTAFOLIOS (1 POR ARTISTA) ===== */
 INSERT INTO T_Portafolio (idPortafolio, idArtista, descripciónPortafolio) VALUES
 (1,  1,  'Colección botánica, herbario andino y piezas editoriales.'),
 (2,  2,  'Óleos sobre lienzo de calles, neblina y luces de ciudad.'),
@@ -75,7 +52,7 @@ INSERT INTO T_Portafolio (idPortafolio, idArtista, descripciónPortafolio) VALUE
 (9,  9,  'Portafolio inicial en construcción.'),
 (10, 10, 'Espacio reservado para futuras publicaciones.');
 
-/* ===== 6. OBRAS (10 POR CADA ARTISTA DEL 1 AL 8 = 80 OBRAS; ARTISTAS 9 Y 10 SIN OBRAS) ===== */
+/* ===== 5. OBRAS (10 POR CADA ARTISTA DEL 1 AL 8 = 80 OBRAS; ARTISTAS 9 Y 10 SIN OBRAS) ===== */
 INSERT INTO T_Obra (idPortafolio, nombreObra, descripción, tipoTécnica, estilo, paletaColores, urlImagen, esLicenciable, precioBase, fechaCreación) VALUES
 -- Portafolio 1 (Artista 1 - 10 obras)
 (1, 'Cantuta del Alba',       'Ilustración botánica de cantuta en flor.',               'Ilustración Digital', 'Botánico',      'Rojo, Naranja, Verde',    'https://cdn.trazomatch.pe/obras/01_cantuta.png',    TRUE,  450.00, '2025-01-22 10:00:00'),
@@ -173,7 +150,7 @@ INSERT INTO T_Obra (idPortafolio, nombreObra, descripción, tipoTécnica, estilo
 (8, 'Boceto de Trama',        'Patrón geométrico sin acabado final.',             'Ilustración Digital', 'Boceto',        'Gris, Blanco',            'https://cdn.trazomatch.pe/obras/79_trama.png',     FALSE, NULL,   '2025-02-27 09:20:00'),
 (8, 'Pulso Electrónico',      'Ondas y bloques de alto contraste.',                'Ilustración Digital', 'Electrónico',   'Rojo, Negro, Amarillo',   'https://cdn.trazomatch.pe/obras/80_pulso.png',     TRUE,  410.00, '2025-03-01 11:45:00');
 
-/* ===== 7. LICENCIAS Y DETALLE DE LICENCIA ===== */
+/* ===== 6. LICENCIAS Y DETALLE DE LICENCIA ===== */
 INSERT INTO T_Licencia (idLicencia, idEmpresa, tipoLicencia, urlDocumentoLegal, fechaEmisión, fechaVencimiento) VALUES
 (1, 11, 'Comercial - Empaques',  'https://docs.trazomatch.pe/licencias/lic_001.pdf', '2025-03-01 10:00:00', '2026-03-01 10:00:00'),
 (2, 12, 'Uso en Videojuego',     'https://docs.trazomatch.pe/licencias/lic_002.pdf', '2025-03-05 11:30:00', NULL),
@@ -198,7 +175,7 @@ INSERT INTO T_DetalleLicencia (idLicencia, idObra) VALUES
 (7, 63),
 (8, 71);
 
-/* ===== 8. ENCARGOS ===== */
+/* ===== 7. ENCARGOS ===== */
 INSERT INTO T_Encargo (idEncargo, idEmpresa, idArtista, nombreEncargo, descripciónEncargo, estadoEncargo) VALUES
 (1,  11, 1, 'Etiqueta Edición Andina',    'Ilustración botánica para lata de cerveza artesanal.',       'Terminado'),
 (2,  12, 3, 'Arte Conceptual Nivel 4',    'Escenario futurista para misión principal del juego.',        'En proceso'),
@@ -211,7 +188,7 @@ INSERT INTO T_Encargo (idEncargo, idEmpresa, idArtista, nombreEncargo, descripci
 (9,  19, 8, 'Identidad Visual Álbum',     'Arte de portada y contraportada para EP indie.',            'En revisión'),
 (10, 20, 3, 'Ilustración Robótica',       'Concept art de brazo robótico para presentación.',          'Cancelado');
 
-/* ===== 9. PAGOS ===== */
+/* ===== 8. PAGOS ===== */
 INSERT INTO T_Pago (idPago, idLicencia, idEncargo, monto, métodoPago, estadoPago, fechaPago) VALUES
 (1,  1,    NULL, 810.00,  'Transferencia Bancaria', 'Completado', '2025-03-01 10:15:00'),
 (2,  2,    NULL, 1830.00, 'Tarjeta de Crédito',     'Completado', '2025-03-05 11:45:00'),
@@ -226,7 +203,7 @@ INSERT INTO T_Pago (idPago, idLicencia, idEncargo, monto, métodoPago, estadoPag
 (11, NULL, 6,    520.00,  'Transferencia Bancaria', 'Completado', '2025-04-03 15:50:00'),
 (12, 8,    NULL, 450.00,  'Tarjeta de Débito',      'Rechazado',  '2025-04-05 18:20:00');
 
-/* ===== 10. RESEnAS (PK: idEmpresa, idArtista) ===== */
+/* ===== 9. RESEÑAS (PK: idEmpresa, idArtista) ===== */
 INSERT INTO T_Resena (idEmpresa, idArtista, calificación, comentario, fechaResena) VALUES
 (11, 1, 5, 'Excelente nivel de detalle y entrega puntual en el encargo.',              '2025-03-20 18:00:00'),
 (13, 1, 5, 'Las ilustraciones botánicas elevaron mucho la presentación del producto.', '2025-03-30 10:15:00'),
