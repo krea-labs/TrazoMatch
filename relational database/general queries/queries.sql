@@ -77,8 +77,8 @@ INNER JOIN T_DetalleLicencia ON T_Obra.idObra = T_DetalleLicencia.idObra
 GROUP BY T_Obra.estilo
 ORDER BY VecesLicenciado DESC;
 
-/* Empresas que licenciaron obras de un artista y aún no le dejaron reseña
-   Sirve al artista para saber a quién pedirle una reseña. */
+/* Empresas que firmaron licencia de obras de un artista pero no le han dejado una reseña  
+   Sirve para que el artista pueda saber a cual empresa pedirle una reseña. */
 SELECT DISTINCT
     T_Artista.nombreArtístico,
     T_Empresa.razónSocial
@@ -92,8 +92,8 @@ LEFT JOIN T_Resena ON T_Resena.idEmpresa = T_Licencia.idEmpresa
 AND T_Resena.idArtista = T_Artista.idArtista
 WHERE T_Resena.idEmpresa IS NULL;
 
-/* Precio promedio, mínimo y máximo por técnica
-   Sirve al artista para fijar un precio justo para sus obras. */
+/* Mostrar precio promedio, mínimo y máximo por técnica
+   Sirve para que el artista fije sus precios. */
 SELECT
     T_Obra.tipoTécnica,
     COUNT(*) AS CantidadObras,
