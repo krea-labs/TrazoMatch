@@ -215,3 +215,29 @@ FROM T_Reseña
 INNER JOIN T_Artista ON T_Reseña.idArtista = T_Artista.idArtista
 INNER JOIN T_Empresa ON T_Reseña.idEmpresa = T_Empresa.idEmpresa
 ORDER BY T_Reseña.calificación DESC, T_Artista.nombreArtístico ASC;
+
+/* 15. Ranking de ingresos totales por artista (licencias + encargos completados)
+   Permite identificar a los artistas con mayor facturación y actividad comercial
+   en la plataforma. */
+SELECT 
+    T_Artista.idArtista,
+    T_Artista.nombreArtístico,
+    T_Artista.estáVerificado,
+    COALESCE((
+        SELECT SUM(T_Obra.precioBase)
+        FROM T_DetalleLicencia
+        INNER JOIN T_Obra ON T_DetalleLicencia.idObra = T_Obra.idObra
+        INNER JOIN T_Portafolio ON T_Obra.idPortafolio = T_Portafolio.idPortafolio
+        INNER JOIN T_Pago ON T_DetalleLicencia.idLicencia = T_Pago.idLicencia
+        WHERE T_Portafolio.idArtista = T_Artista.idArtista
+          AND T_Pago.estadoPago = 'Completado'
+    ), 0) AS ingresosPorLicencias,
+    COALESCE((
+        SELECT SUM(T_Pago.monto)
+        FROM T_Encargo
+        INNER JOIN T_Pago ON T_Encargo.idEncargo = T_Pago.idEncargo
+        WHERE T_Encargo.idArtista = T_Artista.idArtista
+          AND T_Pago.estadoPago = 'Completado'
+    ), 0) AS ingresosPorEncargos
+FROM T_Artista
+ORDER BY ingresosPorLicencias + ingresosPorEncargos DESC, T_Artista.nombreArtístico ASC;
