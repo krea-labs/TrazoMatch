@@ -18,6 +18,8 @@ Translations: **English** · [Español](translations/spanish/README-SPA.md)
 | Lopez Polo, Anghel Victoria Claudeth |
 | Sedano Barreda, Luis Enrique |
 
+> Team information here -> [Team.md](Team.md)
+
 ## 📊 Data Model
 
 TrazoMatch uses a MySQL database named `TrazoMatch`. The database distinguishes two types of users: **artists** and **companies**.
