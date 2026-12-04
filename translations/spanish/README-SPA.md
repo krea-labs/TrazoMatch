@@ -10,13 +10,13 @@ Traducciones: [English](../../README.md) · **Español**
 
 ## 👥 Equipo
 
-| Integrante |
-| --- |
-| Gutierrez Quispe, Joaquín Armando |
-| Kobashigawa Ugaz |
-| Leon Ojeda, Adrian Alejandro |
-| Lopez Polo, Anghel Victoria Claudeth |
-| Sedano Barreda, Luis Enrique |
+| Apellido | Nombre | Carrera | Perfil de Github |
+| --- | --- | --- | --- |
+| Gutierrez Quispe | Joaquín Armando | Ingenieria de Software | [Joaquin455](https://github.com/Joaquin455) |
+| Kobashigawa Ugaz | --- | Ingenieria de Software | [AkumaHeart](https://github.com/AkumaHeart) |
+| Leon Ojeda | Adrian Alejandro | Ciencias de la Computacion | [aleon30](https://github.com/aleon30) |
+| Lopez Polo | Anghel Victoria Claudeth | Ingenieria de Sistemas de la informacion | [Anghel-vc](https://github.com/Anghel-vc) |
+| Sedano Barreda | Luis Enrique | Ciencias de la Computacion | [Luis0411](https://github.com/Luis0411) |
 
 ## 📊 Modelo de datos
 
