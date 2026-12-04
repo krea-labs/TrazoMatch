@@ -1,8 +1,6 @@
 //TrazoMatch General Queries for NoSQL Database
 const db = getSiblingDB('TrazoMatch_NoSQL_DB');
 
-// Queries goes bellow here
-
 //Query 01: Busco artistas verificados que tengan obras licensiables de estilo botanico con un precio base mayor o igual a 450, y quiero obtener su nombre artístico, estado de verificación, nombre del portafolio y sus obras relacionadas.
 db.C_Artista.find(
     {
