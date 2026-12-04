@@ -101,6 +101,7 @@ krea-labs/TrazoMatch/
 │   └── erd_diagram.png
 ├── non-relational_database/
 │   ├── database_creation/
+│   │   ├── database_NoSQL_Create_2.0.js
 │   │   └── database_NoSQL_Create.js
 │   ├── data insertion/
 │   │   └── data_NoSQL_insertion.js
@@ -110,7 +111,9 @@ krea-labs/TrazoMatch/
 │   ├── database creation/
 │   │   ├── database_tables_creation.sql
 │   │   ├── additional_constraints.sql
-│   │   └── drop_database_tables.sql
+│   │   ├── drop_database_tables.sql
+│   │   ├── indexes.sql
+│   │   └── stored_procedures.sql
 │   ├── data insertion/
 │   │   └── data_insertion.sql
 │   └── general queries/
