@@ -1,7 +1,6 @@
 // TrazoMatch - Non-relational Database Creation and Insertion Script
 const db = db.getSiblingDB("TrazoMatch_NoSQL_DB");
 
-
 // 1. COLECCIÓN: C_Artista (Patrón Embebido + Patrón Subconjunto en resenas)
 db.C_Artista.insertMany([
     {
