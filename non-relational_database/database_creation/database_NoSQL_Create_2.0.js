@@ -825,9 +825,8 @@ db.C_Pago.insertMany([
     }
 ]);
 
-// ==========================================
+
 // 4. COLECCIÓN: C_Resena (Historial completo del Patrón Subconjunto)
-// ==========================================
 db.C_Resena.insertMany([
     {
         "_id": "RE01",
