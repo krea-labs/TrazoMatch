@@ -18,8 +18,6 @@ Translations: **English** · [Español](translations/spanish/README-SPA.md)
 | Lopez Polo | Anghel Victoria Claudeth | Systems Engineering | [Anghel-vc](https://github.com/Anghel-vc) |
 | Sedano Barreda | Luis Enrique | Computer Science | [Luis0411](https://github.com/Luis0411) |
 
-> Team information here -> [Team.md](Team.md)
-
 ## 📊 Data Model
 
 TrazoMatch uses a MySQL database named `TrazoMatch`. The database distinguishes two types of users: **artists** and **companies**.
@@ -103,8 +101,7 @@ krea-labs/TrazoMatch/
 │   └── erd_diagram.png
 ├── non-relational_database/
 │   ├── database_creation/
-│   │   ├── database_NoSQL_Create_2.0.js
-│   │   └── database_NoSQL_Create.js
+│   │   └── database_NoSQL_Creation.js
 │   ├── data insertion/
 │   │   └── data_NoSQL_insertion.js
 │   └── general queries/
