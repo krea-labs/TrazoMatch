@@ -10,7 +10,7 @@ Translations: **English** · [Español](translations/spanish/README-SPA.md)
 
 ## 👥 Team
 
-| Lastname | Name | Carrier | Github Profile |
+| Lastname | Name | Carrier | GitHub's Profile |
 | --- | --- | --- | --- |
 | Gutierrez Quispe | Joaquín Armando | Software Engineering | [Joaquin455](https://github.com/Joaquin455) |
 | Kobashigawa Ugaz | --- | Software Engineering | [AkumaHeart](https://github.com/AkumaHeart) |

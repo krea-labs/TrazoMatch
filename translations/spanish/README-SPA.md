@@ -10,7 +10,7 @@ Traducciones: [English](../../README.md) · **Español**
 
 ## 👥 Equipo
 
-| Apellido | Nombre | Carrera | Perfil de Github |
+| Apellido | Nombre | Carrera | Perfil de GitHub |
 | --- | --- | --- | --- |
 | Gutierrez Quispe | Joaquín Armando | Ingenieria de Software | [Joaquin455](https://github.com/Joaquin455) |
 | Kobashigawa Ugaz | --- | Ingenieria de Software | [AkumaHeart](https://github.com/AkumaHeart) |
